@@ -1,0 +1,35 @@
+# Game binaries, backups, assets, and copyrighted media
+*.exe
+*.EXE
+*.bak
+*.dll
+*.DLL
+*.ar
+*.arc
+*.ARC
+*.dat
+*.DAT
+*.bik
+*.mpg
+*.mpeg
+*.avi
+
+# Reverse-engineering databases and project files
+*.gpr
+*.rep/
+*.idb
+*.i64
+*.bndb
+*.rzdb
+
+# Python caches and local virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

@@ -1,0 +1,62 @@
+{
+  "id": "01-intro-bypass",
+  "name": "Street Racing Syndicate - Intro & Legal Screen Bypass",
+  "description": "Bypass LEGALSCREEN1/LEGALSCREEN2, unskippable NAMCOSPLASH, Sting, and EIntro (021.dat) to boot directly into PressStartStateV2.",
+  "target": {
+    "filename": "SRS.EXE",
+    "size": 3719168,
+    "image_base": "0x00400000",
+    "original_sha256": "353a771378eb9b0e5e1f039e18a27b191621d41bd807f9ac85813b6f250c14d5",
+    "patched_sha256": "5bb20d5b4efc9b4d9f4b41c0c228512119de3b8d58f823851b1cca886ce9c6d0"
+  },
+  "hunks": [
+    {
+      "function": "MP2InitState::Enter",
+      "va": "0x0055A27B",
+      "file_offset": "0x15A27B",
+      "original_hex": "6a026874d17300",
+      "patched_hex": "90909090909090",
+      "description": "Skip LEGALSCREEN1 archive lookup arguments (push 2; push \"LEGALSCREEN1\")"
+    },
+    {
+      "function": "MP2InitState::Enter",
+      "va": "0x0055A29A",
+      "file_offset": "0x15A29A",
+      "original_hex": "e8319309006aff50e89940090083c410",
+      "patched_hex": "90909090909090909090909090909090",
+      "description": "Skip loading LEGALSCREEN1 archive and stack cleanup"
+    },
+    {
+      "function": "MP2InitState::Enter",
+      "va": "0x0055A2B6",
+      "file_offset": "0x15A2B6",
+      "original_hex": "898638080000",
+      "patched_hex": "909090909090",
+      "description": "Keep this+0x838 as 0 (NULL) instead of storing archive handle"
+    },
+    {
+      "function": "MP2InitState::Enter",
+      "va": "0x0055A2C2",
+      "file_offset": "0x15A2C2",
+      "original_hex": "01",
+      "patched_hex": "06",
+      "description": "Set CalcLegalScreens state (this+0x834) to 6 (done immediately)"
+    },
+    {
+      "function": "MP2InitState::Main (stage 3)",
+      "va": "0x0055A337",
+      "file_offset": "0x15A337",
+      "original_hex": "8b8f",
+      "patched_hex": "eb19",
+      "description": "Jump to 0x0055A352 to skip LEGALSCREEN1 readiness poll while keeping DAT_0078EF20 and engine init stages intact"
+    },
+    {
+      "function": "MP2FrontendState::Enter",
+      "va": "0x005B660C",
+      "file_offset": "0x1B660C",
+      "original_hex": "01",
+      "patched_hex": "03",
+      "description": "Set initial MP2FrontendState stage (this+0x82C) to 3 (PressStartStateV2) to skip IntroState"
+    }
+  ]
+}
