@@ -23,6 +23,7 @@ Incremental reverse-engineering documentation and reproducible binary patches fo
 | [00](docs/00-target-overview.md) | Target Overview | REA reconnaissance, PE section map, asset layout, and discovered boot/frontend symbols | Reference |
 | [01](docs/01-intro-bypass.md) | Intro & Legal Screen Bypass | Skips `LEGALSCREEN1`/`LEGALSCREEN2`, unskippable `NAMCOSPLASH`, `Sting`, and `021.dat` trailer straight to **Press Start to Play** | Verified in-game |
 | [02](docs/02-d3d9-mod-menu.md) | Direct3D 9 Overlay Mod Menu | `d3d9.dll` COM proxy HUD menu with Player Cash/Respect, HUD Toggle, Mouse-Look Free-Roam Camera, Vehicle Free-Flight, and Input Isolation | Built & Verified |
+| [03](docs/03-nfsmw-black-edition-frontend.md) | NFSMW (2005) Black Edition Frontend | 16:9 D3D9 NFSMW Black Edition main menu replacement, `SRSV` DXT1 loops, `waveOut` UI audio, real `.SRS` profile I/O, and state suppression map | WIP (Backed Up) |
 
 ## Quick Start (`tools/apply_patch.py`)
 
@@ -63,7 +64,8 @@ srs-rea/
 ├── docs/
 │   ├── 00-target-overview.md
 │   ├── 01-intro-bypass.md
-│   └── 02-d3d9-mod-menu.md
+│   ├── 02-d3d9-mod-menu.md
+│   └── 03-nfsmw-black-edition-frontend.md
 ├── patches/
 │   └── 01-intro-bypass/
 │       └── patch.json
